@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StudyBloom | Your Academic Garden</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span>🌷</span>
+            <h2>StudyBloom.</h2>
+            <p>Your academic garden</p>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#overview">🏡 Overview</a>
+            <a href="#leaderboard">🏆 Bloom Board</a>
+            <a href="#courses">📚 Course Canvas</a>
+            <a href="#growth">🌱 Bloom Journey</a>
+            <a href="#students">🎀 Student Directory</a>
+            <a href="#support">🤍 Care Corner</a>
+        </nav>
+
+        <div class="sidebar-note">
+            <span>🌸</span>
+            <p>Progress, not perfection.</p>
+            <small>Every little step counts.</small>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR ACADEMIC SPACE</p>
+                <h2>Hello, curious mind! ✨</h2>
+            </div>
+
+            <span class="semester">
+                Semester 07 · 2026
+            </span>
+        </header>
+
+        <p id="error-message" role="alert"></p>
+
+        <section class="hero" id="overview">
+
+            <div>
+                <p class="eyebrow">
+                    THE ACADEMIC EDIT — 01
+                </p>
+
+                <h1>Good things grow<br>with time.</h1>
+
+                <p>
+                    Discover academic insights,
+                    celebrate achievements and
+                    nurture every student's potential.
+                </p>
+            </div>
+
+            <div class="hero-art">
+                🌷🌼🌱
+            </div>
+
+        </section>
+
+        <section class="stats-grid">
+
+            <article class="stat-card pink">
+                <span>🎀</span>
+                <p>Total Students</p>
+                <h2 id="total-students">—</h2>
+                <small>Growing minds</small>
+            </article>
+
+            <article class="stat-card lavender">
+                <span>📚</span>
+                <p>Active Courses</p>
+                <h2 id="total-courses">—</h2>
+                <small>Learning pathways</small>
+            </article>
+
+            <article class="stat-card mint">
+                <span>🌱</span>
+                <p>Average Score</p>
+                <h2 id="average-score">—</h2>
+                <small>Academic performance</small>
+            </article>
+
+            <article class="stat-card peach">
+                <span>🏆</span>
+                <p>Super Blooms</p>
+                <h2 id="top-performers">—</h2>
+                <small>Outstanding performers</small>
+            </article>
+
+        </section>
+
+        <div class="section-heading" id="courses">
+            <div>
+                <p class="eyebrow">01 — DISCOVER</p>
+                <h2>Course Canvas 📚</h2>
+            </div>
+        </div>
+
+        <section class="charts-grid">
+
+            <article class="panel">
+                <h3>Subject-wise performance</h3>
+                <p class="muted">
+                    Explore average scores across courses.
+                </p>
+                <div class="chart-container">
+                    <canvas id="courseChart"></canvas>
+                </div>
+            </article>
+
+            <article class="panel">
+                <h3>The Bloom Spectrum</h3>
+                <p class="muted">
+                    Student performance distribution.
+                </p>
+                <div class="chart-container">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+        <div class="section-heading" id="leaderboard">
+            <div>
+                <p class="eyebrow">02 — CELEBRATE</p>
+                <h2>Bloom Board 🏆</h2>
+            </div>
+        </div>
+
+        <section class="panel table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student</th>
+                        <th>Department</th>
+                        <th>Average</th>
+                        <th>Bloom Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leaderboard-body"></tbody>
+            </table>
+        </section>
+
+        <div class="section-heading" id="growth">
+            <div>
+                <p class="eyebrow">03 — GROW</p>
+                <h2>Bloom Journey 🌱</h2>
+            </div>
+        </div>
+
+        <section class="panel">
+            <h3>Academic growth</h3>
+            <p class="muted">
+                Mid-semester versus end-semester performance.
+            </p>
+
+            <div class="chart-container growth-chart">
+                <canvas id="growthChart"></canvas>
+            </div>
+        </section>
+
+        <div class="section-heading" id="students">
+            <div>
+                <p class="eyebrow">04 — CONNECT</p>
+                <h2>Student Directory 🎀</h2>
+            </div>
+
+            <input type="search"
+                   id="student-search"
+                   placeholder="Search students...">
+        </div>
+
+        <section class="student-grid"
+                 id="student-grid">
+        </section>
+
+        <dialog id="student-dialog">
+            <button id="close-dialog">✕</button>
+            <h2 id="report-name">Student Report</h2>
+            <div id="report-content"></div>
+        </dialog>
+
+        <div class="section-heading" id="support">
+            <div>
+                <p class="eyebrow">05 — NURTURE</p>
+                <h2>Care Corner 🤍</h2>
+            </div>
+        </div>
+
+        <section class="panel care-panel">
+            <h3>Every flower blooms at its own pace.</h3>
+
+            <p class="muted">
+                Students who may benefit from
+                additional academic support.
+            </p>
+
+            <div id="support-list"></div>
+        </section>
+
+        <footer>
+            <p>StudyBloom 🌷 — Where data meets academic growth.</p>
+            <small>
+                Built with MySQL, FastAPI, HTML, CSS
+                and JavaScript.
+            </small>
+        </footer>
+
+    </main>
+
+    <script src="/static/js/script.js"></script>
+
+</body>
+</html>
